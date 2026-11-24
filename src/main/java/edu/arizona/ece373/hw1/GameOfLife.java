@@ -188,12 +188,18 @@ public class GameOfLife extends Matrix {
 
         MatrixPrinter printer = new BoolMatrixPrinter();
 
+        // show where everything starts before anything moves
+        System.out.println("starting field:");
+        System.out.println(printer.print(game));
+
         int generation = 1;
         while (generation <= generations) {
-            System.out.println("generation " + generation + " of " + generations + ":");
-            String picture = printer.print(game);
-            System.out.println(picture);
+            // the handout says call step first and then print, i had it the other way before
+            // so the last generation never got printed
             game.step();
+            String picture = printer.print(game);
+            System.out.println("generation " + generation + " of " + generations + ":");
+            System.out.println(picture);
             generation++;
             // small pause so it looks like an animation instead of everything at once
             Thread.sleep(200);
