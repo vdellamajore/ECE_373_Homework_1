@@ -1,11 +1,12 @@
 //------------------------------------------------------
 // Homework 1
-// Written by: (your name and student ID)
+// Written by: Victor Majore 23962903
 // ECE 373 Object-Oriented Software Design, Section 001 - Fall 2026
 // The University of Arizona
 //------------------------------------------------------
 package edu.arizona.ece373.hw1;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -53,18 +54,23 @@ class MatrixTest {
     }
 
     @Test
-    @Disabled("TODO: remove this annotation once you have written the test")
     @DisplayName("getData returns the values that were passed to the constructor")
     void getDataReturnsTheStoredValues() {
-        // TODO: build a matrix from an int[][] you write out by hand, then check with
-        // TODO: assertArrayEquals that getData() gives those values back.
+        // just some random numbers i picked
+        int[][] values = {{1, 2, 3}, {4, 5, 6}};
+        Matrix matrix = new Matrix(values);
+        assertArrayEquals(new int[][] {{1, 2, 3}, {4, 5, 6}}, matrix.getData());
     }
 
     @Test
-    @Disabled("TODO: remove this annotation once you have written the test")
     @DisplayName("setData replaces the contents of the matrix")
     void setDataReplacesContents() {
-        // TODO: create a matrix, call setData with a different array, and check that
-        // TODO: getRows, getColumns and getData all reflect the new array.
+        Matrix matrix = new Matrix(2, 2);
+        // new array has a diferent size on purpose so we can see rows and columns change too
+        int[][] newValues = {{7, 8, 9}, {1, 1, 1}, {0, 0, 5}};
+        matrix.setData(newValues);
+        assertEquals(3, matrix.getRows());
+        assertEquals(3, matrix.getColumns());
+        assertArrayEquals(new int[][] {{7, 8, 9}, {1, 1, 1}, {0, 0, 5}}, matrix.getData());
     }
 }

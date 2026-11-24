@@ -1,6 +1,6 @@
 //------------------------------------------------------
 // Homework 1
-// Written by: (your name and student ID)
+// Written by: Victor Majore 23962903
 // ECE 373 Object-Oriented Software Design, Section 001 - Fall 2026
 // The University of Arizona
 //------------------------------------------------------
@@ -14,7 +14,8 @@ package edu.arizona.ece373.hw1;
  */
 public class Matrix {
 
-    // TODO: declare the private field `data` holding a two-dimensional array of int.
+    /** the actual numbers of the matrix, first index is the row and second is the column */
+    private int[][] data;
 
     /**
      * Creates a matrix of the given size whose cells are all zero.
@@ -24,9 +25,11 @@ public class Matrix {
      * @throws IllegalArgumentException if {@code rows} or {@code columns} is less than 1
      */
     public Matrix(int rows, int columns) {
-        // TODO: check that rows >= 1 and columns >= 1 (IllegalArgumentException otherwise),
-        // TODO: then allocate the array field with that many rows and columns.
-        throw new UnsupportedOperationException("TODO");
+        // a matrix with 0 rows or 0 columns doesnt really make sense so we stop it here
+        if (rows < 1 || columns < 1) throw new IllegalArgumentException("matrix needs at least 1 row and 1 column");
+
+        // java fills a new int array with zeros already so we dont have to do it ourself
+        data = new int[rows][columns];
     }
 
     /**
@@ -37,9 +40,9 @@ public class Matrix {
      *                                  columns, has a {@code null} row, or is jagged
      */
     public Matrix(int[][] data) {
-        // TODO: validate the argument (not null, at least 1 row, at least 1 column,
-        // TODO: every row the same length) and store it in the field.
-        throw new UnsupportedOperationException("TODO");
+        // same checks as setData so i just reuse it instead of writing it twice
+        checkData(data);
+        this.data = data;
     }
 
     /**
@@ -48,8 +51,15 @@ public class Matrix {
      * @return the current values, {@code result[row][column]}
      */
     public int[][] getData() {
-        // TODO: return the cells. Think about whether you hand out the field itself or a copy.
-        throw new UnsupportedOperationException("TODO");
+        // give back a copy, if we returned the real array someone could change
+        // our matrix from outside and that breaks the whole private thing
+        int[][] copy = new int[getRows()][getColumns()];
+        for (int r = 0; r < getRows(); r++) {
+            for (int c = 0; c < getColumns(); c++) {
+                copy[r][c] = data[r][c];
+            }
+        }
+        return copy;
     }
 
     /**
@@ -61,8 +71,8 @@ public class Matrix {
      * @throws IllegalArgumentException if {@code data} is not a legal matrix body
      */
     public void setData(int[][] data) {
-        // TODO: validate exactly like the array constructor, then store.
-        throw new UnsupportedOperationException("TODO");
+        checkData(data);
+        this.data = data;
     }
 
     /**
@@ -71,8 +81,7 @@ public class Matrix {
      * @return the row count, always at least 1
      */
     public int getRows() {
-        // TODO: return the number of rows.
-        throw new UnsupportedOperationException("TODO");
+        return data.length;
     }
 
     /**
@@ -81,8 +90,8 @@ public class Matrix {
      * @return the column count, always at least 1
      */
     public int getColumns() {
-        // TODO: return the number of columns.
-        throw new UnsupportedOperationException("TODO");
+        // all rows are the same length (we check that) so row 0 is good enough
+        return data[0].length;
     }
 
     /**
@@ -94,8 +103,8 @@ public class Matrix {
      * @throws IndexOutOfBoundsException if the coordinate is outside the matrix
      */
     public int get(int row, int column) {
-        // TODO: bounds-check the coordinate and return the cell.
-        throw new UnsupportedOperationException("TODO");
+        checkIndex(row, column);
+        return data[row][column];
     }
 
     /**
@@ -107,7 +116,44 @@ public class Matrix {
      * @throws IndexOutOfBoundsException if the coordinate is outside the matrix
      */
     public void set(int row, int column, int value) {
-        // TODO: bounds-check the coordinate and write the cell.
-        throw new UnsupportedOperationException("TODO");
+        checkIndex(row, column);
+        data[row][column] = value;
+    }
+
+    /**
+     * checks if a 2d array is ok to be used as the matrix data
+     *
+     * @param array the array to check
+     * @throws IllegalArgumentException if its null, empty, has a null row or the rows are diferent lengths
+     */
+    private void checkData(int[][] array) {
+        if (array == null) {
+            throw new IllegalArgumentException("the array cant be null");
+        }
+        if (array.length < 1) {
+            throw new IllegalArgumentException("matrix needs at least 1 row");
+        }
+        if (array[0] == null || array[0].length < 1) {
+            throw new IllegalArgumentException("matrix needs at least 1 column");
+        }
+        // every row has to be as long as the first one or else getColumns would lie
+        for (int r = 0; r < array.length; r++) {
+            if (array[r] == null || array[r].length != array[0].length) {
+                throw new IllegalArgumentException("all the rows need to be the same length");
+            }
+        }
+    }
+
+    /**
+     * makes sure a row and column are actually inside the matrix
+     *
+     * @param row    the row to check
+     * @param column the column to check
+     * @throws IndexOutOfBoundsException if the spot is outside the matrix
+     */
+    private void checkIndex(int row, int column) {
+        if (row < 0 || row >= getRows() || column < 0 || column >= getColumns()) {
+            throw new IndexOutOfBoundsException("(" + row + ", " + column + ") is outside the matrix");
+        }
     }
 }
