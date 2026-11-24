@@ -1,6 +1,6 @@
 //------------------------------------------------------
 // Homework 1
-// Written by: (your name and student ID)
+// Written by: Victor Majore 23962903
 // ECE 373 Object-Oriented Software Design, Section 001 - Fall 2026
 // The University of Arizona
 //------------------------------------------------------
@@ -93,17 +93,25 @@ class GameOfLifeTest {
     }
 
     @Test
-    @Disabled("TODO: remove this annotation once you have written the test")
     @DisplayName("a still life does not change")
     void stillLifeDoesNotChange() {
-        // TODO: place a Beehive or a Boat on a field big enough that it does not touch the edge,
-        // TODO: remember the printed field, run a few steps, and check that nothing changed.
+        // 7x8 field so the beehive has empty space all around it
+        GameOfLife still = new GameOfLife(7, 8);
+        still.addShape(Shape.beehive(), 2, 2);
+        String before = printer.print(still);
+        for (int i = 0; i < 5; i++) {
+            still.step();
+        }
+        assertEquals(before, printer.print(still));
     }
 
     @Test
-    @Disabled("TODO: remove this annotation once you have written the test")
     @DisplayName("a lone live cell dies of underpopulation")
     void loneCellDies() {
-        // TODO: switch a single cell on, call step once, and check that the field is empty.
+        GameOfLife lonely = new GameOfLife(3, 3);
+        lonely.set(1, 1, GameOfLife.ALIVE);
+        lonely.step();
+        // new matrix is all zeros so it should print the same as the empty field
+        assertEquals(printer.print(new Matrix(3, 3)), printer.print(lonely));
     }
 }
