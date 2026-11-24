@@ -84,18 +84,18 @@ public class GameOfLife extends Matrix {
 
         for (int r = 0; r < getRows(); r++) {
             for (int c = 0; c < getColumns(); c++) {
-                int n_alive = countLiveNeighbours(r, c);
+                int aliveNeighbours = countLiveNeighbours(r, c);
                 if (get(r, c) == ALIVE) {
                     // live cell survives only with 2 or 3 neighbours, otherwise it dies
                     // from being lonely or from overcrowding
-                    if (n_alive == 2 || n_alive == 3) {
+                    if (aliveNeighbours == 2 || aliveNeighbours == 3) {
                         next[r][c] = ALIVE;
                     } else {
                         next[r][c] = DEAD;
                     }
                 } else {
                     // dead cell comes back to life with exactly 3
-                    if (n_alive == 3) {
+                    if (aliveNeighbours == 3) {
                         next[r][c] = ALIVE;
                     } else {
                         next[r][c] = DEAD;
@@ -121,9 +121,13 @@ public class GameOfLife extends Matrix {
         for (int r = row - 1; r <= row + 1; r++) {
             for (int c = column - 1; c <= column + 1; c++) {
                 // skip the cell itself, its not its own neighbour
-                if (r == row && c == column) continue;
+                if (r == row && c == column) {
+                    continue;
+                }
                 // the field doesnt wrap around so anything outside just counts as dead
-                if (r < 0 || r >= getRows() || c < 0 || c >= getColumns()) continue;
+                if (r < 0 || r >= getRows() || c < 0 || c >= getColumns()) {
+                    continue;
+                }
                 if (get(r, c) == ALIVE) {
                     count++;
                 }

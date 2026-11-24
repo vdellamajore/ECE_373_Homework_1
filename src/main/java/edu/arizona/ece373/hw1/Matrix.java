@@ -26,7 +26,9 @@ public class Matrix {
      */
     public Matrix(int rows, int columns) {
         // a matrix with 0 rows or 0 columns doesnt really make sense so we stop it here
-        if (rows < 1 || columns < 1) throw new IllegalArgumentException("matrix needs at least 1 row and 1 column");
+        if (rows < 1 || columns < 1) {
+            throw new IllegalArgumentException("matrix needs at least 1 row and 1 column");
+        }
 
         // java fills a new int array with zeros already so we dont have to do it ourself
         data = new int[rows][columns];

@@ -48,7 +48,8 @@ public class BoolMatrixPrinter extends MatrixOutlinePrinter {
                 line = line + ALIVE;
             } else {
                 // anything else is not a bool matrix so we just refuse to print it
-                throw new IllegalArgumentException("found a " + value + " at (" + row + ", " + c + "), only 0 or 1 is allowed");
+                throw new IllegalArgumentException("found a " + value + " at (" + row + ", " + c
+                        + "), only 0 or 1 is allowed");
             }
         }
         return line;
