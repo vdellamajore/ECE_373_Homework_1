@@ -1,6 +1,6 @@
 //------------------------------------------------------
 // Homework 1
-// Written by: (your name and student ID)
+// Written by: Victor Majore 23962903
 // ECE 373 Object-Oriented Software Design, Section 001 - Fall 2026
 // The University of Arizona
 //------------------------------------------------------
@@ -58,18 +58,34 @@ class MatrixPrinterTest {
     }
 
     @Test
-    @Disabled("TODO: remove this annotation once you have written the test")
     @DisplayName("the boolean printer renders a second matrix of your choice")
     void boolPrinterRendersASecondMatrix() {
-        // TODO: pick a second 0/1 matrix with a different shape, write down the string you
-        // TODO: expect, and compare it with assertEquals.
+        // 3x3 with an x pattern, diferent size than the handout one
+        Matrix matrix = new Matrix(new int[][] {
+                {1, 0, 1},
+                {0, 1, 0},
+                {1, 0, 1},
+        });
+        String expected = ""
+                + "+---+\n"
+                + "|101|\n"
+                + "|010|\n"
+                + "|101|\n"
+                + "+---+\n";
+        assertEquals(expected, new BoolMatrixPrinter().print(matrix));
     }
 
     @Test
-    @Disabled("TODO: remove this annotation once you have written the test")
     @DisplayName("a BoolMatrixPrinter used through the MatrixOutlinePrinter type still prints values")
     void overridingBeatsTheStaticType() {
-        // TODO: store a new BoolMatrixPrinter in a MatrixOutlinePrinter variable, print a
-        // TODO: matrix through it, and check that you see the values and not blanks.
+        // the variable type is the parent but the object is a bool printer,
+        // java should still call the overriden printRow
+        MatrixOutlinePrinter printer = new BoolMatrixPrinter();
+        Matrix matrix = new Matrix(new int[][] {{1, 1, 0, 1, 1}});
+        String expected = ""
+                + "+-----+\n"
+                + "|11011|\n"
+                + "+-----+\n";
+        assertEquals(expected, printer.print(matrix));
     }
 }

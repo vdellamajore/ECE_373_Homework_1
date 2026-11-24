@@ -1,6 +1,6 @@
 //------------------------------------------------------
 // Homework 1
-// Written by: (your name and student ID)
+// Written by: Victor Majore 23962903
 // ECE 373 Object-Oriented Software Design, Section 001 - Fall 2026
 // The University of Arizona
 //------------------------------------------------------
@@ -39,8 +39,18 @@ public class BoolMatrixPrinter extends MatrixOutlinePrinter {
      */
     @Override
     protected String printRow(Matrix matrix, int row) {
-        // TODO: walk the columns of this row; throw IllegalArgumentException if a cell holds
-        // TODO: anything other than 0 or 1, otherwise append DEAD or ALIVE.
-        throw new UnsupportedOperationException("TODO");
+        String line = "";
+        for (int c = 0; c < matrix.getColumns(); c++) {
+            int value = matrix.get(row, c);
+            if (value == 0) {
+                line = line + DEAD;
+            } else if (value == 1) {
+                line = line + ALIVE;
+            } else {
+                // anything else is not a bool matrix so we just refuse to print it
+                throw new IllegalArgumentException("found a " + value + " at (" + row + ", " + c + "), only 0 or 1 is allowed");
+            }
+        }
+        return line;
     }
 }
