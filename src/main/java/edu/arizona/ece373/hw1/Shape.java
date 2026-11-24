@@ -1,6 +1,6 @@
 //------------------------------------------------------
 // Homework 1
-// Written by: (your name and student ID)
+// Written by: Victor Majore 23962903
 // ECE 373 Object-Oriented Software Design, Section 001 - Fall 2026
 // The University of Arizona
 //------------------------------------------------------
@@ -14,7 +14,8 @@ package edu.arizona.ece373.hw1;
  */
 public class Shape extends Matrix {
 
-    // TODO: declare the private field `name`.
+    /** the name of the shape like beehive or boat */
+    private String name;
 
     /**
      * Creates a named shape from a pattern of zeroes and ones.
@@ -26,8 +27,18 @@ public class Shape extends Matrix {
      */
     public Shape(String name, int[][] data) {
         super(data);
-        // TODO: check the name, check that every cell is 0 or 1, then store the name.
-        throw new UnsupportedOperationException("TODO");
+        // super already checked that the array itself is ok, here we only check the 0 and 1 part
+        for (int r = 0; r < getRows(); r++) {
+            for (int c = 0; c < getColumns(); c++) {
+                if (get(r, c) != 0 && get(r, c) != 1) {
+                    throw new IllegalArgumentException("a shape can only have 0 and 1 in it");
+                }
+            }
+        }
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("the shape needs a name");
+        }
+        this.name = name;
     }
 
     /**
@@ -36,8 +47,7 @@ public class Shape extends Matrix {
      * @return the shape name
      */
     public String getName() {
-        // TODO: return the name.
-        throw new UnsupportedOperationException("TODO");
+        return name;
     }
 
     /**
@@ -47,8 +57,10 @@ public class Shape extends Matrix {
      * @throws IllegalArgumentException if the name is {@code null} or blank
      */
     public void setName(String name) {
-        // TODO: check and store the name.
-        throw new UnsupportedOperationException("TODO");
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("the shape needs a name");
+        }
+        this.name = name;
     }
 
     /**
@@ -57,9 +69,12 @@ public class Shape extends Matrix {
      * @return a new beehive shape
      */
     public static Shape beehive() {
-        // TODO: return a Shape named "Beehive" holding
-        // TODO:   0 1 1 0 / 1 0 0 1 / 0 1 1 0
-        throw new UnsupportedOperationException("TODO");
+        int[][] cells = {
+            {0, 1, 1, 0},
+            {1, 0, 0, 1},
+            {0, 1, 1, 0}
+        };
+        return new Shape("Beehive", cells);
     }
 
     /**
@@ -68,9 +83,12 @@ public class Shape extends Matrix {
      * @return a new boat shape
      */
     public static Shape boat() {
-        // TODO: return a Shape named "Boat" holding
-        // TODO:   1 1 0 / 1 0 1 / 0 1 0
-        throw new UnsupportedOperationException("TODO");
+        int[][] cells = {
+            {1, 1, 0},
+            {1, 0, 1},
+            {0, 1, 0}
+        };
+        return new Shape("Boat", cells);
     }
 
     /**
@@ -79,8 +97,9 @@ public class Shape extends Matrix {
      * @return a new blinker shape
      */
     public static Shape blinker() {
-        // TODO: return a Shape named "Blinker" holding a single row 1 1 1.
-        throw new UnsupportedOperationException("TODO");
+        // just one row, it flips to the vertical version after one step
+        int[][] cells = {{1, 1, 1}};
+        return new Shape("Blinker", cells);
     }
 
     /**
@@ -90,9 +109,12 @@ public class Shape extends Matrix {
      * @return a new glider shape
      */
     public static Shape glider() {
-        // TODO: return a Shape named "Glider" holding
-        // TODO:   0 1 0 / 0 0 1 / 1 1 1
-        throw new UnsupportedOperationException("TODO");
+        int[][] cells = {
+            {0, 1, 0},
+            {0, 0, 1},
+            {1, 1, 1}
+        };
+        return new Shape("Glider", cells);
     }
 
     /**
@@ -101,9 +123,11 @@ public class Shape extends Matrix {
      * @return a new block shape
      */
     public static Shape block() {
-        // TODO: return a Shape named "Block" holding
-        // TODO:   1 1 / 1 1
-        throw new UnsupportedOperationException("TODO");
+        int[][] cells = {
+            {1, 1},
+            {1, 1}
+        };
+        return new Shape("Block", cells);
     }
 
     /**
@@ -112,9 +136,11 @@ public class Shape extends Matrix {
      * @return a new toad shape
      */
     public static Shape toad() {
-        // TODO: return a Shape named "Toad" holding
-        // TODO:   0 1 1 1 / 1 1 1 0
-        throw new UnsupportedOperationException("TODO");
+        int[][] cells = {
+            {0, 1, 1, 1},
+            {1, 1, 1, 0}
+        };
+        return new Shape("Toad", cells);
     }
 
     /**
@@ -124,7 +150,23 @@ public class Shape extends Matrix {
      * @param args ignored
      */
     public static void main(String[] args) {
-        // TODO: create a Beehive and a Boat and print them through a MatrixPrinter variable.
-        throw new UnsupportedOperationException("TODO");
+        System.out.println("hey! welcome to the shape showcase :)");
+        System.out.println("here are two still lifes from the game of life, they never change at all");
+        System.out.println("(1 means the cell is alive and 0 means its dead)");
+        System.out.println();
+
+        Shape beehive = Shape.beehive();
+        Shape boat = Shape.boat();
+
+        // using the interface type here so it works with any printer, not just the bool one
+        MatrixPrinter printer = new BoolMatrixPrinter();
+
+        System.out.println("this one is the " + beehive.getName() + " (" + beehive.getRows() + " x " + beehive.getColumns() + "):");
+        System.out.println(printer.print(beehive));
+
+        System.out.println("and this one is the " + boat.getName() + " (" + boat.getRows() + " x " + boat.getColumns() + "):");
+        System.out.println(printer.print(boat));
+
+        System.out.println("thats all the shapes for now, see ya!");
     }
 }
